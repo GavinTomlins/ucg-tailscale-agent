@@ -6,7 +6,7 @@
 
 This guide turns a **UniFi Cloud Gateway** (UCG Ultra, Max, Fiber and other UniFi OS 2.x+ gateways) into a **Tailscale subnet router and exit node**. Once it's done, your phone or laptop can reach your home or office LAN from anywhere, and optionally send all its internet traffic out through that site.
 
-It's built to run with an AI coding agent such as OpenCode, Claude Code, Codex or Cursor, including small **local models** like Qwen. You can also follow it by hand. The agent runs one checked step at a time. You handle anything that involves a password or a login.
+It's built to run with an AI coding agent such as OpenCode, Claude Code, Codex, Cursor, Kiro, Kimi or Gemini CLI, including small **local models** like Qwen. You can also follow it by hand. The agent runs one checked step at a time. You handle anything that involves a password or a login.
 
 > **Unofficial.** This project isn't affiliated with Ubiquiti or Tailscale. It wraps the community package [SierraSoftworks/tailscale-unifi](https://github.com/SierraSoftworks/tailscale-unifi). Use it at your own risk, and always run it from the gateway's LAN.
 
@@ -126,7 +126,8 @@ Has it worked on another model? Please open a PR adding a row.
 
 | Path | Purpose |
 |---|---|
-| `AGENTS.md` / `CLAUDE.md` | Entry point that agent tools load automatically |
+| `AGENTS.md` | Entry point that most agent tools load automatically (OpenCode, Codex, Cursor, Kiro, Kimi) |
+| `CLAUDE.md` / `GEMINI.md` | One-line pointers to `AGENTS.md` for Claude Code and Gemini CLI |
 | `docs/agent-guide.md` | The step-by-step procedure, with hard rules and troubleshooting |
 | `scripts/ucg-tailscale.sh` | Helper script that prints one result word per step |
 | `docs/tailscale-policy-example.md` | Optional: auto-approve routes and exit node using a tag |
