@@ -50,7 +50,7 @@ scripts/ucg-tailscale.sh ssh-port $IP
 **HUMAN 2a: turn on SSH**
 1. Open `https://$IP` in a browser. A certificate warning is normal: choose Advanced → Proceed.
 2. Sign in, then go to **Settings (gear icon) → Control Plane → Console**.
-3. Tick **SSH**.
+3. Tick **SSH**. It only needs to stay on for the setup: Step 11 turns it off again.
 4. Set a password made of **letters and numbers only**, at least 8 characters, and save it in your password manager.
 5. Click **Enable**, then **Apply Changes** if that button is active.
 
@@ -202,7 +202,31 @@ scripts/ucg-tailscale.sh tcp-fix $IP
 
 Expect `TCP_FIX_APPLIED`. Then have the human repeat the test.
 
-## Step 11: record what was done (AGENT)
+## Step 11: lock down SSH (HUMAN, then AGENT checks)
+
+SSH was only needed for the install. Once the remote test in Step 9 passes, recommend turning it off. Tailscale keeps running without it, and it still survives reboots and firmware updates, because the gateway's own services handle that, not SSH.
+
+**HUMAN 11a, recommended: turn SSH off.**
+1. In the UniFi UI, go to **Settings → Control Plane → Console**.
+2. Untick **SSH**.
+3. Click **Apply Changes**.
+
+**If the human wants to keep SSH on**, for example for regular maintenance:
+- Replace the simple setup password with a long random one from a password manager.
+- Use only the SSH key from Step 3 to log in.
+- Never forward port 22 on the WAN.
+
+Then check:
+
+```bash
+scripts/ucg-tailscale.sh ssh-port $IP
+```
+
+Expect `SSH_PORT_CLOSED` if SSH was turned off.
+
+**Later maintenance** (`tcp-fix`, upgrades, uninstall) needs SSH again. Turn it back on (**HUMAN 2a**), run `key` to check access (repeat Step 3 if it says `KEY_MISSING`), do the work, and then turn SSH off again.
+
+## Step 12: record what was done (AGENT)
 
 Copy `docs/site-record-template.md` to `sites/<site>.md` and fill it in. The `sites/` folder is git-ignored, so the records stay private. **Never write any password or key into it.**
 

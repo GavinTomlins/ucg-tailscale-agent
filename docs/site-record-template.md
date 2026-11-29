@@ -19,6 +19,7 @@
 | Routes turned off on other devices | e.g. none |
 | TCP GRO fix applied | no / yes (why) |
 | Remote test (LAN, exit node) | pass / fail: notes |
+| SSH after setup | off / on (key only, strong password) |
 
 ## Notes
 

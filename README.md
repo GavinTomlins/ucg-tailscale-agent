@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/icon.svg" width="96" height="96" alt="Gateway joined to a Tailscale mesh">
+</p>
+
 # Tailscale on a UniFi Cloud Gateway: a guide for people and agents
 
 This guide turns a **UniFi Cloud Gateway** (UCG Ultra, Max, Fiber and other UniFi OS 2.x+ gateways) into a **Tailscale subnet router and exit node**. Once it's done, your phone or laptop can reach your home or office LAN from anywhere, and optionally send all its internet traffic out through that site.
@@ -15,7 +19,7 @@ It's built to run with an AI coding agent such as OpenCode, Claude Code, Codex o
 
 ## Requirements
 
-- A UniFi Cloud Gateway on UniFi OS 2.x or later, with SSH turned on in **Settings → Control Plane → Console**.
+- A UniFi Cloud Gateway on UniFi OS 2.x or later, with SSH turned on in **Settings → Control Plane → Console** for the setup. You turn it off again at the end.
 - A macOS or Linux workstation on the gateway's LAN with `bash`, `ssh`, `curl` and `awk`.
 - A Tailscale account.
 
@@ -45,6 +49,7 @@ The agent reads [AGENTS.md](AGENTS.md) and works through [docs/agent-guide.md](d
 4. open a Tailscale login link and click **Connect**
 5. approve the routes and disable key expiry in the Tailscale admin console, unless you use the [tag-based auto-approval](docs/tailscale-policy-example.md)
 6. test from a phone on mobile data
+7. turn SSH off again once everything works
 
 Expect about 15–20 minutes in total.
 
@@ -52,10 +57,56 @@ Expect about 15–20 minutes in total.
 
 Follow [docs/agent-guide.md](docs/agent-guide.md) yourself, running `scripts/ucg-tailscale.sh <step>` at each AGENT step. Run `scripts/ucg-tailscale.sh help` to list the steps.
 
+## Example session
+
+This is what a run looks like from start to finish. The steps where you sign in or approve things happen in between and aren't shown.
+
+<p align="center">
+  <img src="docs/images/example-session.svg" alt="Example terminal session: gateway, key, preflight, fetch, install, verify, up and routes, each printing its result">
+</p>
+
+<details>
+<summary>The same session as text</summary>
+
+```console
+$ scripts/ucg-tailscale.sh gateway
+192.168.1.1
+$ scripts/ucg-tailscale.sh key 192.168.1.1
+KEY_OK
+$ scripts/ucg-tailscale.sh preflight 192.168.1.1
+firmware: 6.0.19
+model: UniFi Cloud Gateway Ultra
+FIRMWARE_OK
+TUN_OK
+$ scripts/ucg-tailscale.sh fetch
+FETCH_OK SierraSoftworks/tailscale-unifi v3.3.11
+$ scripts/ucg-tailscale.sh install 192.168.1.1
+...
+Tailscaled started successfully
+$ scripts/ucg-tailscale.sh verify 192.168.1.1
+MODE_TUN
+TAILSCALE0_OK
+FORWARD_OK
+LOGGED_OUT
+$ scripts/ucg-tailscale.sh up 192.168.1.1 192.168.1.0/24 ucg-home yes
+To authenticate, visit:
+    https://login.tailscale.com/a/1a2b3c4d5e6f
+Success.
+$ scripts/ucg-tailscale.sh routes 192.168.1.1
+SELF ucg-home active_routes=192.168.1.0/24
+$ scripts/ucg-tailscale.sh ssh-port 192.168.1.1
+SSH_PORT_CLOSED
+```
+
+The last check runs after you've turned SSH off again (Step 11).
+
+</details>
+
 ## Security model
 
 - **No secrets pass through the agent.** The script never handles passwords, auth keys or login codes, and the agent guide forbids it.
 - **Pinned and verified.** The installer is pinned to an upstream commit and the package to a release tag, and both are checked against SHA-256 hashes stored in the script. The package is checked again on the gateway before it's installed. Run `scripts/ucg-tailscale.sh pins` to see the current pins.
+- **SSH only while you need it.** SSH is turned on just for the setup. Step 11 has you turn it off again, and has the agent confirm it with `ssh-port`. Tailscale keeps running and survives updates without SSH; you only turn it back on for maintenance.
 - **Validated inputs.** IP addresses, subnets, hostnames and tags are checked before they're placed in any remote command.
 - **Upstream review.** I reviewed the pinned release (v3.3.11) before publishing. No obfuscation, telemetry or callbacks to anyone other than Tailscale were found. What it does, which you should know about:
   - At install, and daily if auto-update is on, it contacts only `pkgs.tailscale.com` (Tailscale's signed apt repository, with signature checks left on).
@@ -81,6 +132,7 @@ Has it worked on another model? Please open a PR adding a row.
 | `docs/tailscale-policy-example.md` | Optional: auto-approve routes and exit node using a tag |
 | `docs/site-record-template.md` | Template for recording each site (saved to git-ignored `sites/`) |
 | `docs/maintaining.md` | How to move to a new upstream release safely |
+| `docs/images/` | Icon and example-session graphic |
 
 ## Credits
 

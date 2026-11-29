@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 549" width="780" height="549" role="img" aria-labelledby="t">
+<title id="t">Example terminal session running scripts/ucg-tailscale.sh from gateway lookup to active routes</title>
+<rect width="780" height="549" rx="12" fill="#0F172A"/>
+<rect width="780" height="34" rx="12" fill="#1E293B"/><rect y="22" width="780" height="12" fill="#1E293B"/>
+<circle cx="22" cy="17" r="6" fill="#F87171"/><circle cx="42" cy="17" r="6" fill="#FBBF24"/><circle cx="62" cy="17" r="6" fill="#4ADE80"/>
+<text x="390" y="22" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#94A3B8">ucg-tailscale-agent: zsh</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13.5" xml:space="preserve">
+<text x="22" y="64"><tspan fill="#4ADE80">$</tspan><tspan fill="#F8FAFC"> scripts/ucg-tailscale.sh gateway</tspan></text>
+<text x="22" y="83" fill="#CBD5E1">192.168.1.1</text>
+<text x="22" y="102"><tspan fill="#4ADE80">$</tspan><tspan fill="#F8FAFC"> scripts/ucg-tailscale.sh key 192.168.1.1</tspan></text>
+<text x="22" y="121" fill="#4ADE80">KEY_OK</text>
+<text x="22" y="140"><tspan fill="#4ADE80">$</tspan><tspan fill="#F8FAFC"> scripts/ucg-tailscale.sh preflight 192.168.1.1</tspan></text>
+<text x="22" y="159" fill="#CBD5E1">firmware: 6.0.19</text>
+<text x="22" y="178" fill="#CBD5E1">model: UniFi Cloud Gateway Ultra</text>
+<text x="22" y="197" fill="#4ADE80">FIRMWARE_OK</text>
+<text x="22" y="216" fill="#4ADE80">TUN_OK</text>
+<text x="22" y="235"><tspan fill="#4ADE80">$</tspan><tspan fill="#F8FAFC"> scripts/ucg-tailscale.sh fetch</tspan></text>
+<text x="22" y="254" fill="#4ADE80">FETCH_OK SierraSoftworks/tailscale-unifi v3.3.11</text>
+<text x="22" y="273"><tspan fill="#4ADE80">$</tspan><tspan fill="#F8FAFC"> scripts/ucg-tailscale.sh install 192.168.1.1</tspan></text>
+<text x="22" y="292" fill="#64748B">...</text>
+<text x="22" y="311" fill="#CBD5E1">Tailscaled started successfully</text>
+<text x="22" y="330"><tspan fill="#4ADE80">$</tspan><tspan fill="#F8FAFC"> scripts/ucg-tailscale.sh verify 192.168.1.1</tspan></text>
+<text x="22" y="349" fill="#4ADE80">MODE_TUN</text>
+<text x="22" y="368" fill="#4ADE80">TAILSCALE0_OK</text>
+<text x="22" y="387" fill="#4ADE80">FORWARD_OK</text>
+<text x="22" y="406" fill="#CBD5E1">LOGGED_OUT</text>
+<text x="22" y="425"><tspan fill="#4ADE80">$</tspan><tspan fill="#F8FAFC"> scripts/ucg-tailscale.sh up 192.168.1.1 192.168.1.0/24 ucg-home yes</tspan></text>
+<text x="22" y="444" fill="#CBD5E1">To authenticate, visit:</text>
+<text x="22" y="463" fill="#38BDF8">    https://login.tailscale.com/a/1a2b3c4d5e6f</text>
+<text x="22" y="482" fill="#4ADE80">Success.</text>
+<text x="22" y="501"><tspan fill="#4ADE80">$</tspan><tspan fill="#F8FAFC"> scripts/ucg-tailscale.sh routes 192.168.1.1</tspan></text>
+<text x="22" y="520" fill="#4ADE80">SELF ucg-home active_routes=192.168.1.0/24</text>
+</g>
+</svg>
