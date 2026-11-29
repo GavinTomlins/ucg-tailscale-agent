@@ -33,6 +33,10 @@ Start your agent in this folder (for example `opencode`) and tell it:
 
 > Set up Tailscale on this site's UCG following AGENTS.md.
 
+If your agent is somewhere else, you can just give it the repository URL with this prompt. It will clone the repo first:
+
+> Follow https://github.com/GavinTomlins/ucg-tailscale-agent/blob/main/AGENTS.md to set up Tailscale on this site's UniFi gateway.
+
 The agent reads [AGENTS.md](AGENTS.md) and works through [docs/agent-guide.md](docs/agent-guide.md). It stops whenever it needs you to:
 
 1. turn on SSH and set its password in the UniFi UI
