@@ -1,0 +1,7 @@
+# Downloaded upstream files (re-created by `scripts/ucg-tailscale.sh fetch`)
+.cache/
+
+# Per-site records: they map private networks, so keep them out of the public repo
+sites/
+
+.DS_Store
