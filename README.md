@@ -53,6 +53,31 @@ The agent reads [AGENTS.md](AGENTS.md) and works through [docs/agent-guide.md](d
 
 Expect about 15–20 minutes in total.
 
+## Agent compatibility
+
+Every tool below ends up reading `AGENTS.md`: either directly, or through the one-line `CLAUDE.md` / `GEMINI.md` pointers.
+
+| Agent | File it reads here | Setup needed | Runs local models (e.g. Qwen) |
+|---|---|---|---|
+| [OpenCode](https://opencode.ai/docs/rules/) | `AGENTS.md` | None | Yes (Ollama, LM Studio and others) |
+| [Claude Code](https://code.claude.com/docs/en/memory) | `CLAUDE.md` → imports `AGENTS.md` | None | No |
+| Codex (OpenAI) | `AGENTS.md` | None | Yes, via its OSS / Ollama mode |
+| Cursor | `AGENTS.md` | None | No |
+| [Kiro](https://kiro.dev/docs/steering/) | `AGENTS.md`, always-included steering | None | No |
+| [Kimi Code CLI](https://www.kimi.com/help/kimi-code/cli-customization) | `AGENTS.md` | None | Not checked |
+| [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | `GEMINI.md` → imports `AGENTS.md` | None | No |
+| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) (coding agent, VS Code) | `AGENTS.md` | None | Not checked |
+| [Windsurf / Devin Desktop](https://docs.devin.ai/desktop/devin-local/customizations) | `AGENTS.md`, always-on rule | None | Not checked |
+| [Roo Code](https://roocodeinc.github.io/Roo-Code/features/custom-instructions) | `AGENTS.md` | None (`roo-cline.useAgentRules` is on by default) | Yes |
+| [Cline](https://docs.cline.bot/customization/cline-rules) | `AGENTS.md`, a detected rule | Check that it's switched on in the Rules panel | Yes |
+| [Aider](https://aider.chat/docs/usage/conventions.html) | Doesn't read it automatically | Start with `aider --read AGENTS.md`, or add `read: AGENTS.md` to `.aider.conf.yml` | Yes |
+| Zed, Jules, goose, Warp, Amp, Junie, Factory, Kilo Code, Augment and others | `AGENTS.md`, according to [agents.md](https://agents.md) | Not checked | Varies |
+| Anything else | No file needed | Give it the prompt with the AGENTS.md URL from [Quick start](#quick-start-with-an-agent) | n/a |
+
+None of these has run the full guide from start to finish against a gateway yet; the first install was done step by step in Claude Code. If you run it with one of these tools, please open a PR saying how it went, and note which model you used.
+
+The local-model column means the tool can run against a model on your own machine (via Ollama, LM Studio and similar). For a local model such as Qwen, use a tool marked **Yes**. Pick a model that handles tool calls reliably, because the guide relies on the agent running one command and reading its result before moving on.
+
 ## Doing it by hand
 
 Follow [docs/agent-guide.md](docs/agent-guide.md) yourself, running `scripts/ucg-tailscale.sh <step>` at each AGENT step. Run `scripts/ucg-tailscale.sh help` to list the steps.
